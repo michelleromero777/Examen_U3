@@ -1,29 +1,102 @@
-html, body {
-        height: 100%;
-        max-width: 800px;
-        margin: 50px auto;
-        padding: 10px;
-        font-family:Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
-        background-color: #1eac88;
-    }
-
 body {
-  display: flex;
-  justify-content: center; /* horizontal */
-  align-items: center;    /* vertical */
-  background: linear-gradient(135deg, #8ac29d, #9dafec);
-  min-height: 100vh;
+    font-family: "Inter", Arial, sans-serif;
+    background: #f6f8fa;
+    display: flex;
+    justify-content: center;
+    padding: 40px;
 }
 
-.card {
-  border-radius: 18px;
-  box-shadow: 0 6px 20px rgba(20, 20, 50, 0.08);
+.regex-wrapper {
+    width: 650px;
+    background: #fff;
+    padding: 25px 35px;
+    border-radius: 14px;
+    box-shadow: 0 7px 20px rgba(0,0,0,0.1);
+}
+
+.title {
+    text-align: center;
+    font-size: 26px;
+    margin-bottom: 25px;
+    color: #1f2937;
+}
+
+.label {
+    font-size: 15px;
+    color: #374151;
+    font-weight: 600;
+    margin-top: 15px;
+    display: block;
+}
+
+.regex-box {
+    margin-top: 5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px;
+    background: #f3f4f6;
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
+}
+
+.regex-box .slash {
+    font-weight: bold;
+    color: #6b7280;
+}
+
+.regex-box input[type="text"] {
+    flex: 1;
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    transition: 0.2s;
+}
+
+.regex-box input[type="text"]:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 1px #6366f1;
+}
+
+.flags {
+    width: 60px !important;
+    text-transform: lowercase;
+}
+
+textarea {
+    width: 100%;
+    margin-top: 5px;
+    padding: 12px;
+    height: 140px;
+    resize: vertical;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #f9fafb;
+    transition: 0.2s;
+}
+
+textarea:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 1px #6366f1;
 }
 
 .result {
-  font-weight: 600;
+    margin-top: 20px;
+    padding: 15px;
+    font-size: 15px;
+    border-radius: 8px;
+    border: 1px solid;
 }
 
-small.helper {
-  color: #6b7280;
+.result.ok {
+    background: #d1fae5;
+    color: #065f46;
+    border-color: #34d399;
+}
+
+.result.no {
+    background: #fee2e2;
+    color: #991b1b;
+    border-color: #f87171;
 }

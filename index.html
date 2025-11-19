@@ -3,35 +3,135 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Comprobador de Palíndromos</title>
+  <title>Test expresiones regulares</title>
   <link rel="stylesheet" href="./main.css">
+  <style>
+    body {
+    font-family: "Inter", Arial, sans-serif;
+    background: #f6f8fa;
+    display: flex;
+    justify-content: center;
+    padding: 40px;
+}
+
+.regex-wrapper {
+    width: 650px;
+    background: #fff;
+    padding: 25px 35px;
+    border-radius: 14px;
+    box-shadow: 0 7px 20px rgba(0,0,0,0.1);
+}
+
+.title {
+    text-align: center;
+    font-size: 26px;
+    margin-bottom: 25px;
+    color: #1f2937;
+}
+
+.label {
+    font-size: 15px;
+    color: #374151;
+    font-weight: 600;
+    margin-top: 15px;
+    display: block;
+}
+
+.regex-box {
+    margin-top: 5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px;
+    background: #f3f4f6;
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
+}
+
+.regex-box .slash {
+    font-weight: bold;
+    color: #6b7280;
+}
+
+.regex-box input[type="text"] {
+    flex: 1;
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    transition: 0.2s;
+}
+
+.regex-box input[type="text"]:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 1px #6366f1;
+}
+
+.flags {
+    width: 60px !important;
+    text-transform: lowercase;
+}
+
+textarea {
+    width: 100%;
+    margin-top: 5px;
+    padding: 12px;
+    height: 140px;
+    resize: vertical;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #f9fafb;
+    transition: 0.2s;
+}
+
+textarea:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 1px #6366f1;
+}
+
+.result {
+    margin-top: 20px;
+    padding: 15px;
+    font-size: 15px;
+    border-radius: 8px;
+    border: 1px solid;
+}
+
+.result.ok {
+    background: #d1fae5;
+    color: #065f46;
+    border-color: #34d399;
+}
+
+.result.no {
+    background: #fee2e2;
+    color: #991b1b;
+    border-color: #f87171;
+}
+
+  </style>
 </head>
 <body>
-  <div class="container py-5">
-    <div class="row justify-content-center">
-      <div class="col-lg-8 col-md-10">
-        <div class="card p-4">
-          <h1 class="mb-3">Comprobador de Palíndromos</h1>
-          <p class="mb-3 small helper">
-            Escribe una palabra u oración y el programa te dirá si es un palíndromo
+<div class="regex-wrapper">
+    <h1 class="title">Test Expresiones Regulares</h1>
 
-          <div class="mb-3">
-            <label for="inputText" class="form-label">Palabra u oración</label>
-            <textarea id="inputText" class="form-control" rows="3" placeholder="Ejemplo: Anita lava la tina"></textarea>
-          </div>
-
-          <div class="mb-3 d-flex gap-2">
-            <button id="checkBtn" class="btn btn-primary">Comprobar</button>
-            <button id="clearBtn" class="btn btn-outline-secondary">Limpiar</button>
-          </div>
-
-          <div id="resultCard" class="alert d-none" role="alert"></div>
-
-        </div>
-      </div>
+    <label class="label">Expresión Regular</label>
+    <div class="regex-box">
+        <span class="slash">/</span>
+        <input id="regexInput" type="text" placeholder="Inserta tu expresión regular aquí">
+        <span class="slash">/</span>
+        <input id="flagsInput" type="text" value="gm" class="flags">
     </div>
-  </div>
+
+    <label class="label">Cadena de prueba</label>
+    <textarea id="testString" placeholder="Inserta aquí tu cadena de prueba"></textarea>
+
+    <div id="result" class="result no">No match</div>
+</div>
+
+
 
   <script src="dist/bundle.js"></script>
 </body>
 </html>
+
